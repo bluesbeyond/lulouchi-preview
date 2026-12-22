@@ -1,12 +1,12 @@
 # Train on three Macs with Lulouchi 0.8.1
 
-Follow this page in macOS Terminal. A is the coordinator. B and C are workers W1 and W2. A runs a local replica too. Start with three trusted, idle Apple silicon Macs, two direct links and a native Python 3.11 interpreter of the same patch version on each Mac. The reference environment uses Python 3.11.9.
+**You can complete this walkthrough in macOS Terminal without Codex.** A is the coordinator. B and C are workers W1 and W2. A runs a local replica too. Start with three trusted, idle Apple silicon Macs, two direct links and a native Python 3.11 interpreter of the same patch version on each Mac. The reference environment uses Python 3.11.9.
 
 Use the handbook in the [v0.8.1 release bundle](../manual/01-commands.md#download-and-verify-the-release). The [independent RC2 Build 3 measurements](../manual/rc2-build3-three-macs.md) describe a previous run. Start in a new, empty directory outside sync services. The installed wheel contains the workload, job generator and receipt readers. You need no source checkout, helper script, notebook, external scheduler or AI service. The generated `workload/model.py` is the ordinary PyTorch model, data and optimizer definition. Leave it unchanged for acceptance. The application never calculates rank offsets. To train your own model, see [the Python integration guide](../manual/01-code.md) and [the native loop below](#use-an-existing-pytorch-loop).
 
 **What remains your decision.** You own sample meaning, the loss and which forwards can run independently. Each rank may use a different number of physical calls. Local training BatchNorm sees those smaller calls. The logical optimizer batch, ordering and denominator can agree while outputs, gradients and running buffers differ. Use the [layout controls](#separate-batchnorm-and-partition-effects) before interpreting a topology change.
 
-**Already have Thunderbolt 4 or USB4?** Check the actual routes below. No Thunderbolt 5 or RDMA is required. The optional [Codex skill](../manual/lulouchi-skill.md) can organize the steps by machine. For independent acceptance, use these commands directly.
+**Already have Thunderbolt 4 or USB4?** Check the actual routes below. No Thunderbolt 5 or RDMA is required. For a small synthetic run first, see the [quickstart](../manual/lulouchi-skill.md) or [中文快速入门](../manual/lulouchi-skill.zh-CN.md).
 
 ## 1. Turn on and pair the three Macs
 

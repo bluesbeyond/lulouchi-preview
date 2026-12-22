@@ -2,48 +2,47 @@
 
 **Put the M-series Macs you already have to work on one PyTorch training job.**
 
-[Download 0.8.1](https://github.com/bluesbeyond/lulouchi-preview/releases/tag/v0.8.1) · [English handbook](docs/manual/README.md) · [Three-Mac guide](docs/three-mac-acceptance/README.md) · [Share feedback](https://github.com/bluesbeyond/lulouchi-preview/issues/new/choose)
+[Download 0.8.1](https://github.com/bluesbeyond/lulouchi-preview/releases/tag/v0.8.1) · [English handbook](docs/manual/README.md) · [中文快速入门](docs/manual/lulouchi-skill.zh-CN.md) · [Three-Mac guide](docs/three-mac-acceptance/README.md) · [Share feedback](https://github.com/bluesbeyond/lulouchi-preview/issues/new/choose)
 
 Suppose you train on a Mac Studio and have a MacBook sitting idle. Can the MacBook take part of each batch and help you finish sooner? That’s the question that got us started.
 
+**Run your PyTorch training job from Terminal.** You can set up the Macs, train and check results without Codex, an AI service or an external scheduler.
+
 Lulouchi connects the Macs over SSH. Each one runs a copy of your model on its GPU using PyTorch’s Metal Performance Shaders (MPS) backend. The chips and memory sizes can differ. The model must fit on each Mac.
 
-Apple offers [Remote Direct Memory Access (RDMA) over Thunderbolt](https://developer.apple.com/documentation/technotes/tn3205-low-latency-communication-with-rdma-over-thunderbolt) for low-latency transfers on supported hardware. Lulouchi needs neither RDMA nor Thunderbolt 5. We’ve used a Thunderbolt 4 bridge. You can start with an SSH connection between the Macs you have.
+Apple offers [Remote Direct Memory Access (RDMA) over Thunderbolt](https://developer.apple.com/documentation/technotes/tn3205-low-latency-communication-with-rdma-over-thunderbolt) for low-latency transfers on supported hardware. Lulouchi needs neither RDMA nor Thunderbolt 5. We’ve used [Thunderbolt 4 and USB4 links](docs/manual/machine-groups.md#group-b--three-mac-elasticity-group). You can start with an SSH connection between the Macs you have.
 
 You keep your data loader, loss and optimizer. For models that process samples independently, Lulouchi splits a batch, puts the outputs back in order and returns gradients to the Mac that runs your script.
 
 **We’re looking for testers.** Tell us where setup was confusing, when an extra Mac helped, or which operation gave a different result. A small example is enough. No full training run is required to report a problem.
 
-## Plan a multi-Mac run in Codex
-
-The optional **Lulouchi skill plugin** can turn a list of Macs into a setup plan, point out the smallest change to your PyTorch loop and explain a run report. You can use the Thunderbolt 4 or USB4 links you already have. **No Thunderbolt 5 or RDMA is required.** Verify the SSH route to each worker.
-
-> $lulouchi I have a Mac Studio and two MacBooks. Show me what to do on each Mac. Leave my project unchanged and don’t start training.
-
-Lulouchi and PyTorch run independently in your terminal. You can close Codex after setup. Training needs no AI agent or background service.
-
-[Use the optional skill](docs/manual/lulouchi-skill.md) · [中文使用说明](docs/manual/lulouchi-skill.zh-CN.md) · [Privacy](docs/lulouchi-skill-privacy.md)
-
 ## Start with one Mac
 
 [Install the wheel and check MPS](docs/manual/01-commands.md#download-and-verify-the-release) in a fresh Python environment. The public wheel reports `lulouchi 0.8.1 (Build 2)`.
 
-Run these commands with that environment active. The starter creates a small PyTorch model and runs three updates without downloading a dataset.
+Activate that environment and run these commands one at a time in a new local directory. The starter creates a small PyTorch model and runs three updates without downloading a dataset.
 
 ```sh
 lulouchi train doctor
-lulouchi train init first-run
-cd first-run
+lulouchi train init first-run && cd first-run
 lulouchi train status pool.toml
 lulouchi train run --run-dir runs/single pool.toml train.py
 ```
 
-To try a second Mac, [set up the worker](docs/manual/01-commands.md#pair-a-worker-and-check-the-route) and add its SSH name and Python path to `pool.toml`. Check that both Macs appear, then run the same `train.py`.
+Look for one Mac on the `MPS nodes:` line and three updates ending at `step=3`.
+
+## Add a second or third Mac
+
+Install the same wheel and dependencies on each worker. [Check SSH and the route](docs/manual/01-commands.md#pair-a-worker-and-check-the-route). On the coordinator, [set the worker address, source IP and Python path](docs/manual/lulouchi-skill.md#2-add-workers-without-editing-trainpy). In `first-run`, create a new pool and check that both Macs respond before running the same `train.py`.
 
 ```sh
-lulouchi train status pool.toml
-lulouchi train run --run-dir runs/pair pool.toml train.py
+lulouchi pool write pair.toml --worker W1 "$WORKER1" "$SOURCE1" "$PY1"
+lulouchi pool list pair.toml
+lulouchi train status pair.toml
+lulouchi train run --run-dir runs/pair pair.toml train.py
 ```
+
+For a third Mac, [add another worker](docs/manual/lulouchi-skill.md#three-macs) and keep the same script. For a full training job with data on each Mac, follow the [three-Mac guide](docs/three-mac-acceptance/README.md).
 
 **Coming from 0.7?** Keep your project. Skip `train init`, install the same wheel on every Mac and point the pool at the new Python environments. [Follow the upgrade guide](docs/manual/upgrade-from-07.md).
 
@@ -105,6 +104,21 @@ These are historical results from one epoch per setup. The public wheel has no n
 | Compare results with earlier work | [Hardware setups](docs/manual/machine-groups.md) · [Measured cases](docs/manual/appendix.md) · [Independent checklist](docs/manual/acceptance.md) |
 
 [Mac and AutoDL training runs](docs/manual/cloud-comparison.md)
+
+## Optional Codex Skill
+
+If you use Codex, the [Lulouchi skill](skills/lulouchi/SKILL.md) can help plan a setup, review a PyTorch loop or explain a saved run. Install it directly from GitHub by pasting both lines into Codex.
+
+~~~text
+$skill-installer Install the Lulouchi skill from GitHub using these arguments
+--repo bluesbeyond/lulouchi-preview --ref release/0.8.1 --path skills/lulouchi
+~~~
+
+Then try a question in your next message.
+
+> `$lulouchi` I have a Mac Studio and two MacBooks. What should I check on each Mac? Leave my files unchanged and don’t start training.
+
+The skill is optional at every stage. Only the machine where you use Codex needs it. [English examples](docs/manual/lulouchi-skill.md#optional-codex-skill) · [中文安装和用法](docs/manual/lulouchi-skill.zh-CN.md#可选的-codex-skill) · [Privacy](docs/lulouchi-skill-privacy.md)
 
 ## Send a test report
 

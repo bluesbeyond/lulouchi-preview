@@ -2,11 +2,15 @@
 
 [Project home](../../README.md) · [Coming from 0.7](upgrade-from-07.md) · [Send feedback](https://github.com/bluesbeyond/lulouchi-preview/issues/new/choose)
 
-Start with [one Mac](01-commands.md#download-and-verify-the-release), [add a worker](10-pair-check.md) or follow the [three-Mac walkthrough](../three-mac-acceptance/README.md). To compare machines, see the [full-epoch procedure](07-three-macs.md#run-a-fixed-three-mac-full-epoch) and [Mac and AutoDL training runs](cloud-comparison.md).
+**Run the entire workflow in macOS Terminal.** PyTorch and Lulouchi handle training on the Macs you connect over SSH. Setup, training, monitoring and recovery work without Codex, an AI service or an external scheduler. Neither Thunderbolt 5 nor RDMA is required.
 
-**Optional Codex skill** · [Organize two or three Macs](lulouchi-skill.md) · [简体中文](lulouchi-skill.zh-CN.md). No Thunderbolt 5 or RDMA is required. The training workflow below runs independently of Codex.
+1. [Download and verify the GitHub release](01-commands.md#download-and-verify-the-release) and [install the 0.8.1 Build 2 wheel](01-commands.md#use-the-supplied-wheel) on each Mac.
+2. [Run the starter on one Mac](01-commands.md#run-on-one-mac), then add a worker or two using the same script. [English quickstart](lulouchi-skill.md) · [中文快速入门](lulouchi-skill.zh-CN.md)
+3. [Verify a pair](10-pair-check.md), [use your own PyTorch loop](../three-mac-acceptance/README.md#use-an-existing-pytorch-loop) or follow the [full three-Mac walkthrough](../three-mac-acceptance/README.md).
 
-Install the [0.8.1 Build 2 wheel](01-commands.md#use-the-supplied-wheel) from the [Public Preview](https://github.com/bluesbeyond/lulouchi-preview/releases/tag/v0.8.1). Start in a new local directory. The [native loop](../three-mac-acceptance/README.md#use-an-existing-pytorch-loop) keeps your own model and optimizer.
+For an optional second look at a plan or report, [install the Codex Skill directly from GitHub](lulouchi-skill.md#optional-codex-skill) · [中文安装和用法](lulouchi-skill.zh-CN.md#可选的-codex-skill).
+
+To compare machines, see the [full-epoch procedure](07-three-macs.md#run-a-fixed-three-mac-full-epoch) and [Mac and AutoDL training runs](cloud-comparison.md).
 
 **[Complete v0.8.1 installation](01-commands.md#use-the-supplied-wheel)** · [Release changes](../../CHANGELOG.md) · [Integrate PyTorch code](01-code.md) · [Numerical and runtime troubleshooting](../../lulouchi/misc/README.md)
 
