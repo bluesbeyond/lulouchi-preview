@@ -1,0 +1,468 @@
+{
+  "scope": "Independent pair, no three-device rerun",
+  "baseline": {
+    "version": "0.8.1rc1",
+    "build": 1,
+    "wheel_sha256": "454b0930d10d63d4c2698e4c5069d3693118b7882f07b3336176395e49aaabb8",
+    "python": "3.11.9",
+    "torch": "2.7.1",
+    "torchvision": "0.22.1",
+    "mps_cpu_fallback": false,
+    "purge": "off",
+    "tests": 294,
+    "hosts": [
+      {
+        "chip": "M3 Ultra",
+        "macos": "27.3",
+        "gpu_cores": 80,
+        "cpu_cores": 32,
+        "bytes": 549755813888,
+        "pressure": 1,
+        "thermal": "nominal",
+        "memory_bytes": {
+          "physical_free_bytes": 492026331136,
+          "inactive_bytes": 19295371264,
+          "speculative_bytes": 5287706624,
+          "compressed": 0,
+          "file_backed_bytes": 30554570752,
+          "purgeable_bytes": 1368064000
+        },
+        "swap_in_use_bytes": 0,
+        "canary": {
+          "result": 1048576.0,
+          "live": 4194304,
+          "tensor_after": 0,
+          "driver_after": 2605056
+        },
+        "cpu_pct": [
+          2.004068409553228,
+          1.4753481369966126
+        ],
+        "mps_native_exit": 1,
+        "checks": {
+          "smooth_l1_copy_x0_y0": "failed",
+          "smooth_l1_copy_x0_y1": "failed",
+          "smooth_l1_copy_x1_y0": "failed",
+          "smooth_l1_copy_x1_y1": "matched",
+          "frozen_bn_nchw": "matched",
+          "frozen_bn_channels_last": "failed",
+          "encoder_nchw": "matched",
+          "encoder_channels_last": "failed",
+          "scoped_smooth_l1": "matched",
+          "combined_copy_cast": "failed",
+          "cpu_then_double": "matched",
+          "trilinear_2x": "failed",
+          "bilinear_2x": "matched",
+          "mask_count": "mismatch",
+          "linear_rows": "matched_fixture"
+        }
+      },
+      {
+        "chip": "M2 Ultra",
+        "macos": "27.2.1",
+        "gpu_cores": 76,
+        "cpu_cores": 24,
+        "bytes": 206158430208,
+        "pressure": 1,
+        "thermal": "nominal",
+        "memory_bytes": {
+          "physical_free_bytes": 158524751872,
+          "inactive_bytes": 38175440896,
+          "speculative_bytes": 1282162688,
+          "compressed": 0,
+          "file_backed_bytes": 38603702272,
+          "purgeable_bytes": 386023424
+        },
+        "swap_in_use_bytes": 0,
+        "canary": {
+          "result": 1048576.0,
+          "live": 4194304,
+          "tensor_after": 0,
+          "driver_after": 2523136
+        },
+        "cpu_pct": [
+          5.463038180341185,
+          5.42816558441559
+        ],
+        "mps_native_exit": 1,
+        "checks": {
+          "smooth_l1_copy_x0_y0": "failed",
+          "smooth_l1_copy_x0_y1": "failed",
+          "smooth_l1_copy_x1_y0": "failed",
+          "smooth_l1_copy_x1_y1": "matched",
+          "frozen_bn_nchw": "matched",
+          "frozen_bn_channels_last": "failed",
+          "encoder_nchw": "matched",
+          "encoder_channels_last": "failed",
+          "scoped_smooth_l1": "matched",
+          "combined_copy_cast": "failed",
+          "cpu_then_double": "matched",
+          "trilinear_2x": "failed",
+          "bilinear_2x": "matched",
+          "mask_count": "mismatch",
+          "linear_rows": "matched_fixture"
+        }
+      }
+    ],
+    "ssh": {
+      "m3_to_m2_bytes_s": 1234935483,
+      "m2_to_m3_bytes_s": 870627833
+    },
+    "sync": {
+      "first": {
+        "source": {
+          "files": 128,
+          "bytes": 11478560,
+          "reused": 128,
+          "hashed": 0
+        },
+        "nodes": {
+          "controller": {
+            "files": 128,
+            "bytes": 11478560,
+            "reused": 128,
+            "hashed": 0
+          },
+          "worker": {
+            "files": 128,
+            "bytes": 11478560,
+            "reused": 0,
+            "hashed": 128
+          }
+        }
+      },
+      "repeat": {
+        "source": {
+          "files": 128,
+          "bytes": 11478560,
+          "reused": 128,
+          "hashed": 0
+        },
+        "nodes": {
+          "controller": {
+            "files": 128,
+            "bytes": 11478560,
+            "reused": 128,
+            "hashed": 0
+          },
+          "worker": {
+            "files": 128,
+            "bytes": 11478560,
+            "reused": 128,
+            "hashed": 0
+          }
+        }
+      },
+      "full": {
+        "source": {
+          "files": 128,
+          "bytes": 11478560,
+          "reused": 0,
+          "hashed": 128
+        },
+        "nodes": {
+          "controller": {
+            "files": 128,
+            "bytes": 11478560,
+            "reused": 0,
+            "hashed": 128
+          },
+          "worker": {
+            "files": 128,
+            "bytes": 11478560,
+            "reused": 0,
+            "hashed": 128
+          }
+        }
+      }
+    },
+    "ordered_replay_max_abs": {
+      "outputs": 0.0,
+      "loss": 0.0,
+      "gradients": 2.9802322387695312e-08,
+      "input_gradient": 9.313225746154785e-10,
+      "parameters": 0.0,
+      "buffers": 0.0,
+      "optimizer": 3.725290298461914e-09
+    },
+    "prefix": {
+      "single-fit": {
+        "updates": 16,
+        "images": 128,
+        "shards": [
+          8
+        ],
+        "microbatches": [
+          4
+        ],
+        "calls": [
+          [
+            4,
+            4
+          ]
+        ],
+        "first_loss": 9.601468086242676,
+        "last_loss": 7.754550933837891,
+        "train_seconds": 5.07121662501595,
+        "fit_process_seconds": 16.56135499998345,
+        "images_s": 25.240491476657716,
+        "mean_wait": 1.0931398719549179e-07,
+        "attempts": 1,
+        "mean_delivery_gap": 0.0,
+        "checkpoint_verified": true
+      },
+      "pair-fit": {
+        "updates": 16,
+        "images": 128,
+        "shards": [
+          5,
+          3
+        ],
+        "microbatches": [
+          3,
+          2
+        ],
+        "calls": [
+          [
+            3,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "first_loss": 9.69418978691101,
+        "last_loss": 5.543879687786102,
+        "train_seconds": 15.715917166002328,
+        "fit_process_seconds": 28.518920417001937,
+        "images_s": 8.14460897496315,
+        "mean_wait": 0.523429411374309,
+        "attempts": 1,
+        "mean_delivery_gap": 0.5233151484353584,
+        "checkpoint_verified": true
+      },
+      "matched-fit2": {
+        "updates": 16,
+        "images": 128,
+        "shards": [
+          4,
+          4
+        ],
+        "microbatches": [
+          4,
+          4
+        ],
+        "calls": [
+          [
+            4
+          ],
+          [
+            4
+          ]
+        ],
+        "first_loss": 9.601468563079834,
+        "last_loss": 8.219298124313354,
+        "train_seconds": 14.52436945901718,
+        "fit_process_seconds": 27.28330233300221,
+        "images_s": 8.812774995924771,
+        "mean_wait": 0.5284351926911768,
+        "attempts": 1,
+        "mean_delivery_gap": 0.5283320156886475,
+        "checkpoint_verified": true
+      },
+      "drill-link": {
+        "updates": 16,
+        "images": 128,
+        "shards": [
+          5,
+          3
+        ],
+        "microbatches": [
+          3,
+          2
+        ],
+        "calls": [
+          [
+            3,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "first_loss": 9.69418978691101,
+        "last_loss": 5.543879687786102,
+        "train_seconds": 16.04128937399946,
+        "fit_process_seconds": 43.48543649999192,
+        "images_s": 7.979408451260091,
+        "mean_wait": 0.5127278150066559,
+        "attempts": 2,
+        "mean_delivery_gap": 0.5126170103194454,
+        "checkpoint_verified": true
+      },
+      "drill-manual": {
+        "updates": 16,
+        "images": 128,
+        "shards": [
+          5,
+          3
+        ],
+        "microbatches": [
+          3,
+          2
+        ],
+        "calls": [
+          [
+            3,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "first_loss": 9.69418978691101,
+        "last_loss": 5.543879687786102,
+        "train_seconds": 15.93505162501242,
+        "fit_process_seconds": 41.830089250026504,
+        "images_s": 8.032606546381379,
+        "mean_wait": 0.5169836510631285,
+        "attempts": 2,
+        "mean_delivery_gap": 0.5168705885007512,
+        "checkpoint_verified": true
+      }
+    },
+    "adaptive_fixture_with_revised_generator": {
+      "steps": 80,
+      "cursor": 960,
+      "loss_mismatch": [],
+      "batch_mismatch": [],
+      "model": true,
+      "optimizer": true
+    }
+  },
+  "revised_local_build": {
+    "drills": {
+      "audit1-link": {
+        "steps": 16,
+        "matches_final_model": true,
+        "matches_final_optimizer": true,
+        "recovery": [
+          {
+            "action": "link_retry",
+            "attempt": 1
+          },
+          {
+            "action": "resume",
+            "step": 4,
+            "cursor": 32,
+            "previous_cursor": 40
+          }
+        ],
+        "discarded_steps": [
+          5
+        ],
+        "recomputed_equal": true,
+        "divergent_updates": []
+      },
+      "audit1-manual": {
+        "steps": 16,
+        "matches_final_model": true,
+        "matches_final_optimizer": true,
+        "recovery": [
+          {
+            "action": "resume",
+            "step": 4,
+            "cursor": 32,
+            "previous_cursor": 40
+          }
+        ],
+        "discarded_steps": [
+          5
+        ],
+        "recomputed_equal": true,
+        "divergent_updates": []
+      }
+    },
+    "cross_topology": {
+      "phase": "complete",
+      "samples": 128,
+      "updates": 16,
+      "comparisons": [
+        {
+          "run_index": 1,
+          "first_difference": {
+            "loss": 1,
+            "gradient_l2": 1,
+            "gradients_sha256": 1,
+            "bn_buffers_sha256": 1,
+            "model_sha256": 1,
+            "optimizer_sha256": 1
+          },
+          "matched": false
+        },
+        {
+          "run_index": 2,
+          "first_difference": {
+            "calls": 1,
+            "call_inputs": 1,
+            "loss": 1,
+            "gradient_l2": 1,
+            "gradients_sha256": 1,
+            "bn_buffers_sha256": 1,
+            "model_sha256": 1,
+            "optimizer_sha256": 1
+          },
+          "matched": false
+        }
+      ],
+      "matched": false
+    },
+    "same_topology": {
+      "phase": "complete",
+      "samples": 128,
+      "updates": 16,
+      "comparisons": [
+        {
+          "run_index": 1,
+          "first_difference": {},
+          "matched": true
+        },
+        {
+          "run_index": 2,
+          "first_difference": {},
+          "matched": true
+        }
+      ],
+      "matched": true
+    },
+    "budget_seconds": 1,
+    "cutoff_failure_kind": "probe_budget",
+    "fit_after_cutoff_exit": 1,
+    "regression_count": 305,
+    "diagnostics": [
+      {
+        "budget_s": 16,
+        "steps": 11,
+        "completed_layouts": 1,
+        "fit_qualified": false,
+        "failure_kind": "probe_budget"
+      },
+      {
+        "manual_occupied_ceiling": 0.2,
+        "rejected_ranks": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "fit_qualified": false,
+        "failure_kind": "resource"
+      }
+    ]
+  }
+}

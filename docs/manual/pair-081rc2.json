@@ -1,0 +1,282 @@
+{
+  "version": "0.8.1rc2",
+  "build": 1,
+  "wheel_sha256": "1342cdfd408f9924cb70ac16697bb23bc14cf9f38e3ca1a8f43b6c07e9ec4c76",
+  "torch": "2.7.1",
+  "torchvision": "0.22.1",
+  "python": "3.11.9",
+  "mps_cpu_fallback": false,
+  "purge": "off",
+  "regression_tests": 310,
+  "scope": "128 images only, no RC2 full epoch",
+  "native": {
+    "M3 Ultra": {
+      "macos": "27.3",
+      "mps_canary": 4.0,
+      "diagnostic_exit": 1,
+      "checks": {
+        "smooth_l1_copy_x0_y0": "failed",
+        "smooth_l1_copy_x0_y1": "failed",
+        "smooth_l1_copy_x1_y0": "failed",
+        "smooth_l1_copy_x1_y1": "matched",
+        "frozen_bn_nchw": "matched",
+        "frozen_bn_channels_last": "failed",
+        "encoder_nchw": "matched",
+        "encoder_channels_last": "failed",
+        "scoped_smooth_l1": "matched",
+        "combined_copy_cast": "failed",
+        "cpu_then_double": "matched",
+        "trilinear_2x": "failed",
+        "bilinear_2x": "matched",
+        "mask_count": "mismatch",
+        "linear_rows": "matched_fixture"
+      },
+      "mask": {
+        "status": "mismatch",
+        "expected": 16909311,
+        "observed": [
+          16909312,
+          16909312,
+          16909312
+        ],
+        "policy": "cpu_exact"
+      }
+    },
+    "M2 Ultra": {
+      "macos": "27.2.1",
+      "mps_canary": 4.0,
+      "diagnostic_exit": 1,
+      "checks": {
+        "smooth_l1_copy_x0_y0": "failed",
+        "smooth_l1_copy_x0_y1": "failed",
+        "smooth_l1_copy_x1_y0": "failed",
+        "smooth_l1_copy_x1_y1": "matched",
+        "frozen_bn_nchw": "matched",
+        "frozen_bn_channels_last": "failed",
+        "encoder_nchw": "matched",
+        "encoder_channels_last": "failed",
+        "scoped_smooth_l1": "matched",
+        "combined_copy_cast": "failed",
+        "cpu_then_double": "matched",
+        "trilinear_2x": "failed",
+        "bilinear_2x": "matched",
+        "mask_count": "mismatch",
+        "linear_rows": "matched_fixture"
+      },
+      "mask": {
+        "status": "mismatch",
+        "expected": 16909311,
+        "observed": [
+          16909312,
+          16909312,
+          16909312
+        ],
+        "policy": "cpu_exact"
+      }
+    }
+  },
+  "cases": {
+    "single-fit": {
+      "shards": [
+        8
+      ],
+      "widths": [
+        4
+      ],
+      "first_loss": 9.601468086242676,
+      "final_loss": 7.754550933837891,
+      "updates": 16,
+      "samples": 128,
+      "final_checkpoint_verified": true
+    },
+    "matched-fit": {
+      "shards": [
+        4,
+        4
+      ],
+      "widths": [
+        4,
+        4
+      ],
+      "first_loss": 9.601468563079834,
+      "final_loss": 8.219298124313354,
+      "updates": 16,
+      "samples": 128,
+      "final_checkpoint_verified": true
+    },
+    "pair-fit": {
+      "shards": [
+        5,
+        3
+      ],
+      "widths": [
+        3,
+        2
+      ],
+      "first_loss": 9.69418978691101,
+      "final_loss": 5.543879687786102,
+      "updates": 16,
+      "samples": 128,
+      "final_checkpoint_verified": true
+    },
+    "rc2-link": {
+      "shards": [
+        5,
+        3
+      ],
+      "widths": [
+        3,
+        2
+      ],
+      "first_loss": 9.69418978691101,
+      "final_loss": 5.543879687786102,
+      "updates": 16,
+      "samples": 128,
+      "final_checkpoint_verified": true
+    },
+    "rc2-manual": {
+      "shards": [
+        5,
+        3
+      ],
+      "widths": [
+        3,
+        2
+      ],
+      "first_loss": 9.69418978691101,
+      "final_loss": 5.543879687786102,
+      "updates": 16,
+      "samples": 128,
+      "final_checkpoint_verified": true
+    }
+  },
+  "recovery": {
+    "rc2-link": {
+      "updates": 16,
+      "recovery": [
+        {
+          "action": "link_retry",
+          "attempt": 1
+        },
+        {
+          "action": "resume",
+          "step": 4,
+          "cursor": 32,
+          "previous_cursor": 40
+        }
+      ],
+      "per_step_mismatches": {},
+      "discarded_steps": [
+        5
+      ],
+      "discarded_match": true,
+      "model": true,
+      "optimizer": true,
+      "metric_keys": [
+        "bn_buffers_sha256",
+        "bn_layers",
+        "gradient_l2",
+        "gradients_sha256",
+        "model_sha256",
+        "optimizer_sha256"
+      ]
+    },
+    "rc2-manual": {
+      "updates": 16,
+      "recovery": [
+        {
+          "action": "resume",
+          "step": 4,
+          "cursor": 32,
+          "previous_cursor": 40
+        }
+      ],
+      "per_step_mismatches": {},
+      "discarded_steps": [
+        5
+      ],
+      "discarded_match": true,
+      "model": true,
+      "optimizer": true,
+      "metric_keys": [
+        "bn_buffers_sha256",
+        "bn_layers",
+        "gradient_l2",
+        "gradients_sha256",
+        "model_sha256",
+        "optimizer_sha256"
+      ]
+    }
+  },
+  "within_layout": {
+    "phase": "complete",
+    "samples": 128,
+    "updates": 16,
+    "comparisons": [
+      {
+        "run_index": 1,
+        "first_difference": {},
+        "matched": true
+      },
+      {
+        "run_index": 2,
+        "first_difference": {},
+        "matched": true
+      }
+    ],
+    "matched": true
+  },
+  "between_layouts": {
+    "phase": "complete",
+    "samples": 128,
+    "updates": 16,
+    "comparisons": [
+      {
+        "run_index": 1,
+        "first_difference": {
+          "loss": 1,
+          "gradient_l2": 1,
+          "gradients_sha256": 1,
+          "bn_buffers_sha256": 1,
+          "model_sha256": 1,
+          "optimizer_sha256": 1
+        },
+        "matched": false
+      },
+      {
+        "run_index": 2,
+        "first_difference": {
+          "calls": 1,
+          "call_inputs": 1,
+          "loss": 1,
+          "gradient_l2": 1,
+          "gradients_sha256": 1,
+          "bn_buffers_sha256": 1,
+          "model_sha256": 1,
+          "optimizer_sha256": 1
+        },
+        "matched": false
+      }
+    ],
+    "matched": false
+  },
+  "installed_package_members_match": true,
+  "management_links_available": true,
+  "one_second_budget": {
+    "failure_kind": "probe_budget",
+    "admitted": false,
+    "rejected_ranks": []
+  },
+  "manual_20pct_occupied_ceiling": {
+    "failure_kind": "resource",
+    "admitted": false,
+    "rejected_ranks": [
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ]
+  }
+}

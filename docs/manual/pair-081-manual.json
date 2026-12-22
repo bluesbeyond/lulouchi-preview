@@ -1,0 +1,425 @@
+{
+  "profile": "M2 leads M3, post-epoch operator proposals, probe only",
+  "full_fit": false,
+  "trials": [
+    {
+      "shards": [
+        640,
+        640
+      ],
+      "microbatches": [
+        160,
+        320
+      ],
+      "effective_batch": 1280,
+      "images_per_second": 253.2682420544353,
+      "timed_updates": 6,
+      "observed_rate_range": [
+        252.01820063660023,
+        254.53074600779456
+      ],
+      "rate_scope": "window",
+      "coordinator_wait_s": 1.184772562487827,
+      "arrival_gap_s": 1.1845957636542153,
+      "ranks": [
+        {
+          "samples": 640,
+          "share_pct": 50.0,
+          "microbatch": 160,
+          "load_wait_s": 1.3800277358289652,
+          "mps_compute_s": 2.232453382477009,
+          "gradient_arrival_s": 3.6382957850097832,
+          "rank_wait_s": 1.1845957636542153,
+          "physical_peak_pct": 29.24892505009969,
+          "maximum_occupied_pct": 29.636120796203613,
+          "physical_calls": [
+            160,
+            160,
+            160,
+            160
+          ]
+        },
+        {
+          "samples": 640,
+          "share_pct": 50.0,
+          "microbatch": 320,
+          "load_wait_s": 1.195755437661622,
+          "mps_compute_s": 2.1289910828490974,
+          "gradient_arrival_s": 4.822891548663999,
+          "rank_wait_s": 0.0,
+          "physical_peak_pct": 14.896798878908157,
+          "maximum_occupied_pct": 15.091335773468018,
+          "physical_calls": [
+            320,
+            320
+          ],
+          "request_bytes": 176253175,
+          "response_bytes": 176255884
+        }
+      ],
+      "selected": false,
+      "origin": "configured_layout"
+    },
+    {
+      "shards": [
+        680,
+        600
+      ],
+      "microbatches": [
+        160,
+        320
+      ],
+      "effective_batch": 1280,
+      "images_per_second": 276.1408213210461,
+      "timed_updates": 6,
+      "observed_rate_range": [
+        273.1863854406563,
+        279.15985867720906
+      ],
+      "rate_scope": "window",
+      "coordinator_wait_s": 0.8419587916772192,
+      "arrival_gap_s": 0.8417986458419667,
+      "ranks": [
+        {
+          "samples": 680,
+          "share_pct": 53.125,
+          "microbatch": 160,
+          "load_wait_s": 1.2266392843060505,
+          "mps_compute_s": 2.3728445833257865,
+          "gradient_arrival_s": 3.6505143611478466,
+          "rank_wait_s": 0.8417986458419667,
+          "physical_peak_pct": 30.214916666348778,
+          "maximum_occupied_pct": 30.610879262288414,
+          "physical_calls": [
+            160,
+            160,
+            160,
+            160,
+            40
+          ]
+        },
+        {
+          "samples": 600,
+          "share_pct": 46.875,
+          "microbatch": 320,
+          "load_wait_s": 0.8515817221680967,
+          "mps_compute_s": 2.1156046874966705,
+          "gradient_arrival_s": 4.492313006989813,
+          "rank_wait_s": 0.0,
+          "physical_peak_pct": 17.262984812259674,
+          "maximum_occupied_pct": 18.431663513183594,
+          "physical_calls": [
+            320,
+            280
+          ],
+          "request_bytes": 176253175,
+          "response_bytes": 176255799
+        }
+      ],
+      "selected": false,
+      "origin": "configured_layout"
+    },
+    {
+      "shards": [
+        704,
+        576
+      ],
+      "microbatches": [
+        141,
+        288
+      ],
+      "effective_batch": 1280,
+      "images_per_second": 277.74173278061187,
+      "timed_updates": 6,
+      "observed_rate_range": [
+        275.3753993269192,
+        280.1490870992795
+      ],
+      "rate_scope": "window",
+      "coordinator_wait_s": 0.6195615206573469,
+      "arrival_gap_s": 0.619391847004105,
+      "ranks": [
+        {
+          "samples": 704,
+          "share_pct": 55.0,
+          "microbatch": 141,
+          "load_wait_s": 1.2036318045090109,
+          "mps_compute_s": 2.6111045140520823,
+          "gradient_arrival_s": 3.8714112986635882,
+          "rank_wait_s": 0.619391847004105,
+          "physical_peak_pct": 29.367423057556152,
+          "maximum_occupied_pct": 29.90443706512451,
+          "physical_calls": [
+            141,
+            141,
+            141,
+            141,
+            140
+          ]
+        },
+        {
+          "samples": 576,
+          "share_pct": 45.0,
+          "microbatch": 288,
+          "load_wait_s": 0.7886747016746085,
+          "mps_compute_s": 1.9705097011707646,
+          "gradient_arrival_s": 4.490803145667694,
+          "rank_wait_s": 0.0,
+          "physical_peak_pct": 14.821000769734383,
+          "maximum_occupied_pct": 14.954197406768799,
+          "physical_calls": [
+            288,
+            288
+          ],
+          "request_bytes": 176253175,
+          "response_bytes": 176255788
+        }
+      ],
+      "selected": true,
+      "origin": "configured_layout"
+    },
+    {
+      "shards": [
+        736,
+        544
+      ],
+      "microbatches": [
+        148,
+        272
+      ],
+      "effective_batch": 1280,
+      "images_per_second": 267.2450302224276,
+      "timed_updates": 6,
+      "observed_rate_range": [
+        263.94277869307786,
+        270.6309591850742
+      ],
+      "rate_scope": "window",
+      "coordinator_wait_s": 0.6588338401537234,
+      "arrival_gap_s": 0.6586678401508834,
+      "ranks": [
+        {
+          "samples": 736,
+          "share_pct": 57.5,
+          "microbatch": 148,
+          "load_wait_s": 1.304767111306622,
+          "mps_compute_s": 2.6751750005059876,
+          "gradient_arrival_s": 4.013519923842978,
+          "rank_wait_s": 0.6586678401508834,
+          "physical_peak_pct": 29.306769371032715,
+          "maximum_occupied_pct": 29.653255144755043,
+          "physical_calls": [
+            148,
+            148,
+            148,
+            148,
+            144
+          ]
+        },
+        {
+          "samples": 544,
+          "share_pct": 42.5,
+          "microbatch": 272,
+          "load_wait_s": 0.8390012158294363,
+          "mps_compute_s": 1.838888701837277,
+          "gradient_arrival_s": 4.672187763993861,
+          "rank_wait_s": 0.0,
+          "physical_peak_pct": 14.862101897597313,
+          "maximum_occupied_pct": 14.99783992767334,
+          "physical_calls": [
+            272,
+            272
+          ],
+          "request_bytes": 176253175,
+          "response_bytes": 176255746
+        }
+      ],
+      "selected": false,
+      "origin": "configured_layout"
+    },
+    {
+      "shards": [
+        768,
+        512
+      ],
+      "microbatches": [
+        128,
+        256
+      ],
+      "effective_batch": 1280,
+      "images_per_second": 269.0631186925032,
+      "timed_updates": 6,
+      "observed_rate_range": [
+        267.9857123683853,
+        270.1492231677161
+      ],
+      "rate_scope": "window",
+      "coordinator_wait_s": 0.3139302359971528,
+      "arrival_gap_s": 0.31377069451264106,
+      "ranks": [
+        {
+          "samples": 768,
+          "share_pct": 60.0,
+          "microbatch": 128,
+          "load_wait_s": 1.4274730414908845,
+          "mps_compute_s": 2.662508416775381,
+          "gradient_arrival_s": 4.270891166660779,
+          "rank_wait_s": 0.31377069451264106,
+          "physical_peak_pct": 29.08626397450765,
+          "maximum_occupied_pct": 29.698165257771812,
+          "physical_calls": [
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ]
+        },
+        {
+          "samples": 512,
+          "share_pct": 40.0,
+          "microbatch": 256,
+          "load_wait_s": 0.694210986335141,
+          "mps_compute_s": 1.775337500521952,
+          "gradient_arrival_s": 4.58466186117342,
+          "rank_wait_s": 0.0,
+          "physical_peak_pct": 14.225218445062637,
+          "maximum_occupied_pct": 14.38811719417572,
+          "physical_calls": [
+            256,
+            256
+          ],
+          "request_bytes": 176253175,
+          "response_bytes": 176255756
+        }
+      ],
+      "selected": false,
+      "origin": "configured_layout"
+    },
+    {
+      "shards": [
+        800,
+        480
+      ],
+      "microbatches": [
+        160,
+        240
+      ],
+      "effective_batch": 1280,
+      "images_per_second": 273.1545698273973,
+      "timed_updates": 6,
+      "observed_rate_range": [
+        272.9718455359687,
+        273.33753890986833
+      ],
+      "rate_scope": "window",
+      "coordinator_wait_s": 0.0239217566656104,
+      "arrival_gap_s": 0.20769239568229145,
+      "ranks": [
+        {
+          "samples": 800,
+          "share_pct": 62.5,
+          "microbatch": 160,
+          "load_wait_s": 1.61492209067607,
+          "mps_compute_s": 2.821844083664473,
+          "gradient_arrival_s": 4.531640812502398,
+          "rank_wait_s": 0.023855263668034848,
+          "physical_peak_pct": 30.670005083084106,
+          "maximum_occupied_pct": 31.236394246419273,
+          "physical_calls": [
+            160,
+            160,
+            160,
+            160,
+            160
+          ]
+        },
+        {
+          "samples": 480,
+          "share_pct": 37.5,
+          "microbatch": 240,
+          "load_wait_s": 0.7709035626564097,
+          "mps_compute_s": 1.621535805830111,
+          "gradient_arrival_s": 4.371658944156176,
+          "rank_wait_s": 0.18383713201425658,
+          "physical_peak_pct": 14.087539538741112,
+          "maximum_occupied_pct": 14.225035905838013,
+          "physical_calls": [
+            240,
+            240
+          ],
+          "request_bytes": 176253175,
+          "response_bytes": 176255756
+        }
+      ],
+      "selected": false,
+      "origin": "configured_layout"
+    },
+    {
+      "shards": [
+        752,
+        528
+      ],
+      "microbatches": [
+        94,
+        264
+      ],
+      "effective_batch": 1280,
+      "images_per_second": 264.2994994663684,
+      "timed_updates": 6,
+      "observed_rate_range": [
+        262.31557237948124,
+        266.3136646496011
+      ],
+      "rate_scope": "window",
+      "coordinator_wait_s": 0.3887738194898702,
+      "arrival_gap_s": 0.38860715983901173,
+      "ranks": [
+        {
+          "samples": 752,
+          "share_pct": 58.75,
+          "microbatch": 94,
+          "load_wait_s": 1.5685923683243648,
+          "mps_compute_s": 2.7415486110160905,
+          "gradient_arrival_s": 4.338340562506346,
+          "rank_wait_s": 0.38860715983901173,
+          "physical_peak_pct": 27.203617493311565,
+          "maximum_occupied_pct": 27.439220746358238,
+          "physical_calls": [
+            94,
+            94,
+            94,
+            94,
+            94,
+            94,
+            94,
+            94
+          ]
+        },
+        {
+          "samples": 528,
+          "share_pct": 41.25,
+          "microbatch": 264,
+          "load_wait_s": 0.9270145899984831,
+          "mps_compute_s": 1.8137917504985428,
+          "gradient_arrival_s": 4.726947722345358,
+          "rank_wait_s": 0.0,
+          "physical_peak_pct": 14.905769005417824,
+          "maximum_occupied_pct": 15.016943216323853,
+          "physical_calls": [
+            264,
+            264
+          ],
+          "request_bytes": 176253175,
+          "response_bytes": 176255799
+        }
+      ],
+      "selected": false,
+      "origin": "configured_layout"
+    }
+  ],
+  "partial": false,
+  "rejections": [],
+  "selection_reason": "throughput_and_rank_wait"
+}
