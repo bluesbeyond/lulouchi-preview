@@ -1,6 +1,9 @@
 ---
 name: lulouchi
 description: "Plan PyTorch training on existing Apple silicon Macs with Lulouchi. Map coordinator and worker roles, review a minimal code change, or explain saved Lulouchi runs. 在 Codex 里组织多台 Mac 训练，解读预检和性能记录。"
+metadata:
+  version: "0.8.1"
+  build: "2"
 ---
 
 # Lulouchi
@@ -15,7 +18,7 @@ Help a PyTorch user answer one decision in their own language. Can this part of 
 - **Existing training loop.** Read [integration](references/integration.md). Locate the safe split in the user's code, describe what stays unchanged, and give a minimal patch or a native command they can reproduce. If the batch must stay together, explain where and why.
 - **Saved results, memory or recovery.** Read [run evidence](references/evidence.md). Identify the affected rank and stage, distinguish committed work from attempted work, and explain the next safe action. A user asking about a number needs only that calculation.
 
-Use the installed version and its matching handbook. Examples target [0.8.1 Public Preview](https://github.com/bluesbeyond/lulouchi-preview/releases/tag/v0.8.1), Build 2. Flag version differences before recommending a command. A wheel installation alone does not establish MPS readiness.
+Check the version and build in this file against the user’s `lulouchi --version` output. If they differ, flag the mismatch and use the handbook for the installed version before recommending commands. The examples here follow the [matching framework release](https://github.com/bluesbeyond/lulouchi-preview/releases/tag/v0.8.1). A wheel installation alone does not establish MPS readiness.
 
 ## Where to stop
 

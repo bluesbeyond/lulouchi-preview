@@ -1,7 +1,7 @@
 ---
 name: Public Preview feedback
 about: Tell us about setup, a training run or a confusing instruction
-title: "[0.8.1] "
+title: "[Lulouchi] "
 ---
 
 ### What did you try?
@@ -15,6 +15,7 @@ If a command failed, copy only the relevant redacted error. A partial report is 
 ### Setup
 
 - Output of `lulouchi --version`
+- For an optional skill issue, the version and build in `SKILL.md` and the installation tag or branch
 - macOS, Python and PyTorch versions
 - Mac chips and memory sizes, with the coordinator first
 - Single Mac, fixed pool or experimental worker changes

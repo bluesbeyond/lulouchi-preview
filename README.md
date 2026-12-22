@@ -114,6 +114,8 @@ $skill-installer Install the Lulouchi skill from GitHub using these arguments
 --repo bluesbeyond/lulouchi-preview --ref release/0.8.1 --path skills/lulouchi
 ~~~
 
+The `v0.8.1` tag predates the skill, so users of that version install from `release/0.8.1`. Starting with the next release, the skill will share the framework’s tag and build number. Choose the version shown by `lulouchi --version`. [How releases are checked](docs/releasing.md)
+
 Then try a question in your next message.
 
 > `$lulouchi` I have a Mac Studio and two MacBooks. What should I check on each Mac? Leave my files unchanged and don’t start training.

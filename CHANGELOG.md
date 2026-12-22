@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Maintain the optional [Codex Skill](skills/lulouchi/SKILL.md) with the framework. Its version, build, command examples and handbook links are checked before packaging.
+- Add a [joint release procedure](docs/releasing.md) for the wheel, named source archive, optional skill ZIP and shared checksum file. Training still works without Codex. The original 0.8.1 release files are unchanged.
+
 ## 0.8.1 Public Preview · Build 2
 
 [GitHub release](https://github.com/bluesbeyond/lulouchi-preview/releases/tag/v0.8.1) · [Install](docs/manual/01-commands.md#download-and-verify-the-release) · [Evidence and limitations](docs/manual/preview-081.md)

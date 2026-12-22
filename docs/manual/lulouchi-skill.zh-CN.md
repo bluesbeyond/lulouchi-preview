@@ -100,14 +100,18 @@ lulouchi inspect compare-fit runs/single-fit runs/pair-fit
 
 如果平时使用 Codex，可以让它梳理机器分工、审阅少量代码或解释运行记录。只在使用 Codex 的那台机器上安装 Skill 即可，各工作机只需训练环境。
 
-先查看 [GitHub 上的技能说明](../../skills/lulouchi/SKILL.md)。将下面两行一起粘贴到 **Codex 对话框**。参数分别指定仓库、分支和技能目录。
+先查看 [GitHub 上的技能说明](../../skills/lulouchi/SKILL.md)。将下面两行一起粘贴到 **Codex 对话框**。参数分别指定仓库、要安装的版本和技能目录。
 
 ~~~text
 $skill-installer 请用以下参数从 GitHub 安装 Lulouchi 技能
 --repo bluesbeyond/lulouchi-preview --ref release/0.8.1 --path skills/lulouchi
 ~~~
 
-请使用 `release/0.8.1` 分支。此前发布的 `v0.8.1` 标签和 wheel 都不包含这项技能。安装器遇到已有的同名目录会停止，保留原来的文件。训练所需的 PyTorch、Lulouchi 和 SSH 仍需单独配置。
+**该用哪个版本？** 运行 `lulouchi --version`，核对版本号和 Build 是否与 [SKILL.md](../../skills/lulouchi/SKILL.md) 开头的 `metadata` 一致。`v0.8.1` 标签创建时还没有这项技能，所以 0.8.1 Build 2 用户请使用 `release/0.8.1` 分支。
+
+从下一版起，`--ref` 使用与框架相同的发行标签。发行页还会提供以 `-skill.zip` 结尾的离线包。先用发行说明中的摘要核对 `SHA256SUMS`，再按清单校验压缩包。解压到空目录，将其中的 `lulouchi` 文件夹复制到 `$CODEX_HOME/skills`，默认是 `~/.codex/skills`。只有使用 Codex 的机器需要这一步。
+
+**如何升级？** 更新 wheel 不会改动已安装的 Skill。安装器遇到同名目录会停止。先把旧目录备份到技能目录之外，再安装匹配的新版本。确认能用后再处理备份。
 
 下一条消息中输入 `$` 选择 Lulouchi，或直接以 `$lulouchi` 开头。若暂时找不到，可按[官方说明](https://learn.chatgpt.com/docs/build-skills)重启 Codex。下面三种问法可以任选一种。
 

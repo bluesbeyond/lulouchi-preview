@@ -4,4 +4,6 @@ recursive-include lulouchi/misc *.md
 recursive-include LICENSES *.txt
 recursive-include examples *.py *.toml *.plist *.sh *.json *.md
 recursive-include tests *.py
+include tools/release.py
+recursive-include skills/lulouchi *.md *.yaml
 recursive-include docs *.md *.txt *.html *.js *.png *.json *.csv

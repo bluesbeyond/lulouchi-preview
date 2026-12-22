@@ -146,11 +146,13 @@ do
 done
 ~~~
 
-If you downloaded the three files yourself, set `BUNDLE` to their directory (for example, `export BUNDLE="$HOME/Downloads"`). Use a new folder if the example path is already in use. GitHub also generates two generic source downloads. The checksum file covers the wheel and the specifically named source archive above.
+If you downloaded the three files yourself, set `BUNDLE` to their directory (for example, `export BUNDLE="$HOME/Downloads"`). Use a new folder if the example path is already in use. GitHub also generates two generic source downloads. The commands below verify the wheel and the specifically named source archive. Training never needs a separate skill download.
 
 ~~~sh
 shasum -a 256 "$BUNDLE/SHA256SUMS"
-(cd "$BUNDLE" && shasum -a 256 -c SHA256SUMS) || exit 1
+(cd "$BUNDLE" && for asset in lulouchi-0.8.1-2-py3-none-any.whl lulouchi-0.8.1-source.tar.gz; do
+  awk -v f="$asset" '$2 == f {print}' SHA256SUMS | shasum -a 256 -c - || exit 1
+done) || exit 1
 tar -xzOf "$BUNDLE/lulouchi-0.8.1-source.tar.gz" lulouchi-0.8.1/RELEASE_COMMIT
 ~~~
 
@@ -170,7 +172,9 @@ mkdir -p "$HOME/workspace"
 mkdir "$LAB" && cd "$LAB" || exit 1
 mkdir receipts
 export PYTORCH_ENABLE_MPS_FALLBACK=0
-(cd "$RELEASE_DOWNLOADS" && shasum -a 256 -c SHA256SUMS) || exit 1
+(cd "$RELEASE_DOWNLOADS" && for asset in lulouchi-0.8.1-2-py3-none-any.whl lulouchi-0.8.1-source.tar.gz; do
+  awk -v f="$asset" '$2 == f {print}' SHA256SUMS | shasum -a 256 -c - || exit 1
+done) || exit 1
 ~~~
 
 ### Git clone

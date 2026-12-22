@@ -100,14 +100,18 @@ lulouchi inspect compare-fit runs/single-fit runs/pair-fit
 
 If you use Codex, you can ask it to plan the setup, review a small code change or explain a saved report. Install the skill only where you use Codex. The workers need just their training environments.
 
-Review the [skill files on GitHub](../../skills/lulouchi/SKILL.md). Paste both lines together into **Codex**. They identify the repository, the branch and the skill folder separately.
+Review the [skill files on GitHub](../../skills/lulouchi/SKILL.md). Paste both lines together into **Codex**. They identify the repository, the version to install and the skill folder.
 
 ~~~text
 $skill-installer Install the Lulouchi skill from GitHub using these arguments
 --repo bluesbeyond/lulouchi-preview --ref release/0.8.1 --path skills/lulouchi
 ~~~
 
-Use the `release/0.8.1` branch. The `v0.8.1` tag and wheel predate the skill. The installer leaves an existing copy intact. Set up PyTorch, Lulouchi and SSH separately for training.
+**Which copy should I use?** Run `lulouchi --version`. Compare its version and build with `metadata` at the top of [SKILL.md](../../skills/lulouchi/SKILL.md). The original `v0.8.1` tag predates the skill. For 0.8.1 Build 2 use `release/0.8.1`.
+
+For subsequent releases, use the matching framework tag in `--ref`. The release will also offer a small `-skill.zip` for offline installation. First compare the digest of `SHA256SUMS` with the release notes. Verify the ZIP against its entry in that file. Unpack it in an empty directory, then copy the enclosed `lulouchi` folder into `$CODEX_HOME/skills` (normally `~/.codex/skills`). Only the machine running Codex needs this step.
+
+**Upgrading?** Installing a wheel leaves your skill untouched. Move an older skill folder to a backup location outside the skills directory before installing the matching copy. Keep it until you have checked the new version. The installer stops if the destination exists.
 
 In your next message, type `$` and select Lulouchi, or start with `$lulouchi`. If it does not appear, [restart Codex](https://learn.chatgpt.com/docs/build-skills). Try any of these prompts.
 

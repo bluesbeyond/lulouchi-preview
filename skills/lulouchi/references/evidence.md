@@ -2,7 +2,7 @@
 
 ## Choose the reader
 
-If the user gives a table or an exported report, start with that. For trusted local 0.8.1 Build 2 run directories use only the reader relevant to the question. Resolve paths inside the requested workspace. Use the absolute Python of the trusted installation and pass paths as literal arguments. These examples assume `PY` and the relevant directory variables are already defined by the operator.
+If the user gives a table or an exported report, start with that. For trusted local run directories from the matching build use only the reader relevant to the question. Resolve paths inside the requested workspace. Use the absolute Python of the trusted installation and pass paths as literal arguments. These examples assume `PY` and the relevant directory variables are already defined by the operator.
 
 ~~~sh
 "$PY" -I -B -m lulouchi inspect preflight "$RUN"
@@ -21,7 +21,7 @@ Read `probe_margin.remaining_bytes` first. With physical memory T, actual free F
 
 Keep **more than 20%** real free on every Mac. Do not add inactive or speculative pages to free, infer a leak, or add overlapping system, process, MPS tensor and driver counts. The default `--purge auto` may request a system disk-cache reset once per eligible preflight. It may be skipped or denied. A new measurement decides. Respect an explicit `off`. In-job allocator cleanup does not establish physical memory reclaimed.
 
-A reboot, changed resources, stale or missing telemetry, swap change or excessive thermal pressure invalidates a capacity inference. Do not grow a batch on old readings. For `partial`, timeout, `no_plan`, nonzero exit, contradictory status or missing required evidence, withhold the plan even if a candidate was selected. In Build 2, `selection.shard_probe.timed_out` can leave `plan_qualified=true` next to `partial=true`. The partial flag and a failed `--require-complete` check rule out using that plan. A probe budget cutoff alone does not prove SSH loss. Explain the blocker and propose a fresh probe directory after the cause is addressed. Do not launch a retry. Wait for capacity or adjust only the affected job within its existing limits. A global memory deficit alone does not prove that reducing a microbatch would let preflight pass.
+A reboot, changed resources, stale or missing telemetry, swap change or excessive thermal pressure invalidates a capacity inference. Do not grow a batch on old readings. For `partial`, timeout, `no_plan`, nonzero exit, contradictory status or missing required evidence, withhold the plan even if a candidate was selected. In 0.8.1 Build 2, `selection.shard_probe.timed_out` can leave `plan_qualified=true` next to `partial=true`. The partial flag and a failed `--require-complete` check rule out using that plan. A probe budget cutoff alone does not prove SSH loss. Explain the blocker and propose a fresh probe directory after the cause is addressed. Do not launch a retry. Wait for capacity or adjust only the affected job within its existing limits. A global memory deficit alone does not prove that reducing a microbatch would let preflight pass.
 
 ## Where time went
 

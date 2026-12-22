@@ -67,7 +67,9 @@ export LOCK="$LAB/requirements.lock"
 export SHARED=/Users/Shared/lulouchi-081/objects
 export PYTORCH_ENABLE_MPS_FALLBACK=0
 unset PYTHONPATH
-(cd "$BUNDLE" && shasum -a 256 -c SHA256SUMS) || exit 1
+(cd "$BUNDLE" && for asset in lulouchi-0.8.1-2-py3-none-any.whl lulouchi-0.8.1-source.tar.gz; do
+  awk -v f="$asset" '$2 == f {print}' SHA256SUMS | shasum -a 256 -c - || exit 1
+done) || exit 1
 mkdir -p "$HOME/workspace"
 mkdir "$LAB" && cd "$LAB" || exit 1
 mkdir -p "$SHARED" && test -w "$SHARED" || exit 1

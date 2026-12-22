@@ -9,7 +9,7 @@ For a request about installation, first identify the installed build if availabl
 "$PY" -I -B -m lulouchi train --help
 ~~~
 
-For a new installation, use the [verified download and setup](https://github.com/bluesbeyond/lulouchi-preview/blob/v0.8.1/docs/manual/01-commands.md#download-and-verify-the-release). Check the checksum file against the release notes, then both named assets against it. Use the same wheel and dependencies in fresh native environments. Example paths in the handbook are illustrative. Respect local workspace rules and keep runs off synced storage.
+For a new installation, use the [verified download and setup](https://github.com/bluesbeyond/lulouchi-preview/blob/v0.8.1/docs/manual/01-commands.md#download-and-verify-the-release). Check the checksum file against the release notes, then each downloaded file against its own entry. The training wheel works independently of the optional skill. Use the same wheel and dependencies in fresh native environments. Example paths in the handbook are illustrative. Respect local workspace rules and keep runs off synced storage.
 
 For worker routes, pool creation and commands by machine, see [setup](setup.md).
 
