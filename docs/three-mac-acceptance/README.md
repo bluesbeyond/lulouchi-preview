@@ -6,6 +6,8 @@ Use the handbook in the [v0.8.1 release bundle](../manual/01-commands.md#downloa
 
 **What remains your decision.** You own sample meaning, the loss and which forwards can run independently. Each rank may use a different number of physical calls. Local training BatchNorm sees those smaller calls. The logical optimizer batch, ordering and denominator can agree while outputs, gradients and running buffers differ. Use the [layout controls](#separate-batchnorm-and-partition-effects) before interpreting a topology change.
 
+**Already have Thunderbolt 4 or USB4?** Check the actual routes below. No Thunderbolt 5 or RDMA is required. The optional [Codex skill](../manual/lulouchi-skill.md) can organize the steps by machine. For independent acceptance, use these commands directly.
+
 ## 1. Turn on and pair the three Macs
 
 Use separate management access. Keep the machines powered, cooled and awake. Check the following on **each** Mac before starting. Confirm the local account has a private, writable workspace outside all sync services. Leave unrelated processes and macOS settings alone. A restricted terminal can block route or swap reads with `Operation not permitted`. Repeat the read in an authorized ordinary Terminal. Leave system policy, indexing, sync and other applications alone. Incomplete telemetry cannot establish readiness.

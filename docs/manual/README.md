@@ -4,6 +4,8 @@
 
 Start with [one Mac](01-commands.md#download-and-verify-the-release), [add a worker](10-pair-check.md) or follow the [three-Mac walkthrough](../three-mac-acceptance/README.md). To compare machines, see the [full-epoch procedure](07-three-macs.md#run-a-fixed-three-mac-full-epoch) and [Mac and AutoDL training runs](cloud-comparison.md).
 
+**Optional Codex skill** · [Organize two or three Macs](lulouchi-skill.md) · [简体中文](lulouchi-skill.zh-CN.md). No Thunderbolt 5 or RDMA is required. The training workflow below runs independently of Codex.
+
 Install the [0.8.1 Build 2 wheel](01-commands.md#use-the-supplied-wheel) from the [Public Preview](https://github.com/bluesbeyond/lulouchi-preview/releases/tag/v0.8.1). Start in a new local directory. The [native loop](../three-mac-acceptance/README.md#use-an-existing-pytorch-loop) keeps your own model and optimizer.
 
 **[Complete v0.8.1 installation](01-commands.md#use-the-supplied-wheel)** · [Release changes](../../CHANGELOG.md) · [Integrate PyTorch code](01-code.md) · [Numerical and runtime troubleshooting](../../lulouchi/misc/README.md)

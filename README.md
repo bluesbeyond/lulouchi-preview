@@ -14,6 +14,16 @@ You keep your data loader, loss and optimizer. For models that process samples i
 
 **We’re looking for testers.** Tell us where setup was confusing, when an extra Mac helped, or which operation gave a different result. A small example is enough. No full training run is required to report a problem.
 
+## Plan a multi-Mac run in Codex
+
+The optional **Lulouchi skill plugin** can turn a list of Macs into a setup plan, point out the smallest change to your PyTorch loop and explain a run report. You can use the Thunderbolt 4 or USB4 links you already have. **No Thunderbolt 5 or RDMA is required.** Verify the SSH route to each worker.
+
+> $lulouchi I have a Mac Studio and two MacBooks. Show me what to do on each Mac. Leave my project unchanged and don’t start training.
+
+Lulouchi and PyTorch run independently in your terminal. You can close Codex after setup. Training needs no AI agent or background service.
+
+[Use the optional skill](docs/manual/lulouchi-skill.md) · [中文使用说明](docs/manual/lulouchi-skill.zh-CN.md) · [Privacy](docs/lulouchi-skill-privacy.md)
+
 ## Start with one Mac
 
 [Install the wheel and check MPS](docs/manual/01-commands.md#download-and-verify-the-release) in a fresh Python environment. The public wheel reports `lulouchi 0.8.1 (Build 2)`.

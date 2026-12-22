@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lulouchi"
+  short_description: "用已有的 Mac 组织 PyTorch 多机训练，支持雷雳 4 和 USB4"
+  default_prompt: "用 $lulouchi 帮我安排两台 Mac 协同训练。列出每台机器的准备工作、最少代码改动和验证命令，先不启动。"
